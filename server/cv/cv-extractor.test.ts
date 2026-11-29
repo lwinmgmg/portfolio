@@ -37,7 +37,7 @@ function result(text: string, model = "deepseek/deepseek-v4.1-flash"): ChatResul
 }
 
 function extractor(chat: ChatClient, budgetMs?: number): LlmCvExtractor {
-  return new LlmCvExtractor(chat, "configured-model", "pdf-to-md", budgetMs);
+  return new LlmCvExtractor(chat, "configured-model", "pdf-to-md", 8000, budgetMs);
 }
 
 const pdf = Uint8Array.from([37, 80, 68, 70]);
@@ -189,4 +189,11 @@ test("reports a timeout when the shared deadline aborts", async () => {
   if (caught instanceof CvExtractionError) {
     expect(caught.message).toBe("Extraction timed out before it could finish.");
   }
+});
+
+test("sends the configured max tokens", async () => {
+  const chat = new FakeChat([result(JSON.stringify(sampleExtraction))]);
+  await new LlmCvExtractor(chat, "configured-model", "pdf-to-md", 16_000).extract(pdf, "resume.pdf");
+
+  expect(chat.requests[0]?.maxTokens).toBe(16_000);
 });

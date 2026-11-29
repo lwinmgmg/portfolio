@@ -73,6 +73,7 @@ Instructions for coding agents. Execute one sub-phase at a time, in order.
 | `OPENROUTER_APP_URL` | no | — | `HTTP-Referer` header |
 | `OPENROUTER_APP_NAME` | no | `portfolio` | `X-Title` header |
 | `LLM_EXTRACT_MODEL` | yes | `deepseek/deepseek-v4.1-flash` | CV extraction from Markdown |
+| `EXTRACTION_MAX_TOKENS` | no | `8000` | `maxTokens` of each CV extraction call (positive integer) |
 | `LLM_PDF_ENGINE` | no | `pdf-to-md` | Local conversion with `@opendocsg/pdf2md`; optional OpenRouter `file-parser` modes: `native` \| `cloudflare-ai` \| `mistral-ocr` |
 | `LLM_UTILITY_MODEL` | yes | `nvidia/nemotron-3.5-lightning` | query rewrite, chunk context |
 | `LLM_ANSWER_MODEL` | yes | `nvidia/nemotron-3-ultra-550b-a55b:free` | chat answers |
@@ -375,7 +376,7 @@ evals/scope-probe.json
 1. `CvExtractor` interface (in `server/domain/cv.ts`): `extract(pdf: Uint8Array, filename: string): Promise<{ data: CvData; model: string }>`.
 2. `LlmCvExtractor` (injected `ChatClient`, model, pdfEngine):
    - Message: system prompt from `extraction-prompt.ts` + a user message with a `file` part (`data:application/pdf;base64,...`) and a text instruction. With the default `pdf-to-md` mode, the client converts the PDF to Markdown before the API request, sends a text part, and does not send the PDF or an OpenRouter parser plugin. Other modes preserve the remote PDF path.
-   - `jsonSchema = { name: "cv_extraction", schema: cvExtractionJsonSchema() }`, `temperature: 0`, `maxTokens: 8000`.
+   - `jsonSchema = { name: "cv_extraction", schema: cvExtractionJsonSchema() }`, `temperature: 0`, `maxTokens: EXTRACTION_MAX_TOKENS` (default 8000).
    - Parse JSON, then `CvExtractionSchema.safeParse`. On failure, make **one** repair call: send the previous output + the zod issues and ask for corrected JSON. On a second failure, throw `CvExtractionError` with the issues.
    - Return `assignIds(parsed)`.
 3. Extraction prompt rules (write them in `extraction-prompt.ts`):

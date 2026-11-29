@@ -21,6 +21,7 @@ test("applies defaults when only the key is set", () => {
     RERANK_MODEL: "nvidia/llama-nemotron-rerank-vl-1b-v2:free",
     LLM_ROUTER_MODEL: "typesafe/jev-1.13",
     CHAT_DAILY_MESSAGE_LIMIT: 500,
+    EXTRACTION_MAX_TOKENS: 8000,
     LLM_ANSWER_REASONING: "low",
   });
 });
@@ -38,6 +39,7 @@ test("trims values and keeps explicit settings", () => {
     RERANK_MODEL: "  custom/rerank  ",
     LLM_ROUTER_MODEL: "  custom/router  ",
     CHAT_DAILY_MESSAGE_LIMIT: "  250  ",
+    EXTRACTION_MAX_TOKENS: "  16000  ",
     LLM_ANSWER_REASONING: "  high  ",
   });
 
@@ -53,6 +55,7 @@ test("trims values and keeps explicit settings", () => {
     RERANK_MODEL: "custom/rerank",
     LLM_ROUTER_MODEL: "custom/router",
     CHAT_DAILY_MESSAGE_LIMIT: 250,
+    EXTRACTION_MAX_TOKENS: 16000,
     LLM_ANSWER_REASONING: "high",
   });
 });
@@ -77,6 +80,7 @@ test("treats blank optional values as unset", () => {
     RERANK_MODEL: "",
     LLM_ROUTER_MODEL: "",
     CHAT_DAILY_MESSAGE_LIMIT: " ",
+    EXTRACTION_MAX_TOKENS: "",
     LLM_ANSWER_REASONING: "",
   });
 
@@ -91,6 +95,7 @@ test("treats blank optional values as unset", () => {
     RERANK_MODEL: "nvidia/llama-nemotron-rerank-vl-1b-v2:free",
     LLM_ROUTER_MODEL: "typesafe/jev-1.13",
     CHAT_DAILY_MESSAGE_LIMIT: 500,
+    EXTRACTION_MAX_TOKENS: 8000,
     LLM_ANSWER_REASONING: "low",
   });
 });
@@ -112,6 +117,12 @@ test("returns null when a set value is invalid", () => {
     readLlmEnv({
       OPENROUTER_API_KEY: key,
       CHAT_DAILY_MESSAGE_LIMIT: "nope",
+    }),
+  ).toBeNull();
+  expect(
+    readLlmEnv({
+      OPENROUTER_API_KEY: key,
+      EXTRACTION_MAX_TOKENS: "0",
     }),
   ).toBeNull();
   expect(

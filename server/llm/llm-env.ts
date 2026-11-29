@@ -10,6 +10,7 @@ const DEFAULT_RERANK_MODEL = "nvidia/llama-nemotron-rerank-vl-1b-v2:free";
 const DEFAULT_ROUTER_MODEL = "typesafe/jev-1.13";
 const DEFAULT_CHAT_DAILY_MESSAGE_LIMIT = 500;
 const DEFAULT_ANSWER_REASONING = "low";
+const DEFAULT_EXTRACTION_MAX_TOKENS = 8000;
 
 const PdfEngineSchema = z.enum(["pdf-to-md", "native", "cloudflare-ai", "mistral-ocr"]);
 const ReasoningLevelSchema = z.enum(["off", "low", "medium", "high"]);
@@ -25,10 +26,9 @@ function stringWithDefault(fallback: string) {
   return z.preprocess(blankToUndefined, z.string().min(1).default(fallback));
 }
 
-const DailyMessageLimitSchema = z.preprocess(
-  blankToUndefined,
-  z.coerce.number().int().positive().default(DEFAULT_CHAT_DAILY_MESSAGE_LIMIT),
-);
+function positiveIntWithDefault(fallback: number) {
+  return z.preprocess(blankToUndefined, z.coerce.number().int().positive().default(fallback));
+}
 
 export const LlmEnvSchema = z.object({
   OPENROUTER_API_KEY: z.string().trim().min(1),
@@ -47,7 +47,8 @@ export const LlmEnvSchema = z.object({
   EMBEDDING_MODEL: stringWithDefault(DEFAULT_EMBEDDING_MODEL),
   RERANK_MODEL: stringWithDefault(DEFAULT_RERANK_MODEL),
   LLM_ROUTER_MODEL: stringWithDefault(DEFAULT_ROUTER_MODEL),
-  CHAT_DAILY_MESSAGE_LIMIT: DailyMessageLimitSchema,
+  CHAT_DAILY_MESSAGE_LIMIT: positiveIntWithDefault(DEFAULT_CHAT_DAILY_MESSAGE_LIMIT),
+  EXTRACTION_MAX_TOKENS: positiveIntWithDefault(DEFAULT_EXTRACTION_MAX_TOKENS),
   LLM_ANSWER_REASONING: z.preprocess(
     blankToUndefined,
     ReasoningLevelSchema.default(DEFAULT_ANSWER_REASONING),
@@ -71,6 +72,7 @@ export function readLlmEnv(
     RERANK_MODEL: env.RERANK_MODEL,
     LLM_ROUTER_MODEL: env.LLM_ROUTER_MODEL,
     CHAT_DAILY_MESSAGE_LIMIT: env.CHAT_DAILY_MESSAGE_LIMIT,
+    EXTRACTION_MAX_TOKENS: env.EXTRACTION_MAX_TOKENS,
     LLM_ANSWER_REASONING: env.LLM_ANSWER_REASONING,
   });
   if (!parsed.success) return null;

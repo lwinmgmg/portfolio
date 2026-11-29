@@ -118,6 +118,7 @@ Do not switch model slugs. Defaults:
 - `LLM_EXTRACT_MODEL=deepseek/deepseek-v4.1-flash` (structured output, text and image input; extraction sends Markdown, not a native PDF)
 - `LLM_ANSWER_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free` (does not list `structured_outputs`; do not silently replace it)
 - `LLM_ANSWER_REASONING=low` (`off` | `low` | `medium` | `high`)
+- `EXTRACTION_MAX_TOKENS=8000`: the CV extractor's `maxTokens`, parsed in `llm-env.ts` and passed to `LlmCvExtractor` by `cv-runtime.ts`. An invalid value makes `readLlmEnv()` null.
 
 Both Nemotron models reason by default, and OpenRouter's `max_tokens` includes reasoning tokens. A utility call without `reasoning: { enabled: false }` spends its whole budget thinking and returns blank text (see Phase 3.1).
 

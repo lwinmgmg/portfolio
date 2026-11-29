@@ -23,6 +23,7 @@ const cvExtractor: CvExtractor = {
       llm.client,
       llm.env.LLM_EXTRACT_MODEL,
       llm.env.LLM_PDF_ENGINE,
+      llm.env.EXTRACTION_MAX_TOKENS,
     ).extract(pdf, filename);
   },
 };

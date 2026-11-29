@@ -9,7 +9,6 @@ import { unwrapJsonFence } from "@/server/llm/json-fence";
 export const CV_EXTRACTION_BUDGET_MS = 45_000;
 
 const EXTRACTION_TEMPERATURE = 0;
-const EXTRACTION_MAX_TOKENS = 8000;
 const EXTRACTION_SCHEMA_NAME = "cv_extraction";
 
 export class CvExtractionError extends Error {
@@ -27,6 +26,7 @@ export class LlmCvExtractor implements CvExtractor {
     private readonly chat: ChatClient,
     private readonly model: string,
     private readonly pdfEngine: PdfEngine,
+    private readonly maxTokens: number,
     private readonly budgetMs: number = CV_EXTRACTION_BUDGET_MS,
   ) {}
 
@@ -67,7 +67,7 @@ export class LlmCvExtractor implements CvExtractor {
       model: this.model,
       messages,
       temperature: EXTRACTION_TEMPERATURE,
-      maxTokens: EXTRACTION_MAX_TOKENS,
+      maxTokens: this.maxTokens,
       jsonSchema: {
         name: EXTRACTION_SCHEMA_NAME,
         schema: cvExtractionJsonSchema(),
