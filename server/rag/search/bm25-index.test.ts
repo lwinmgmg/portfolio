@@ -116,6 +116,22 @@ test("ignored text goes through the analyzer, so case and possessives match", ()
   ).toEqual(["project"]);
 });
 
+test("an ignored possessive name matches no other possessive", () => {
+  const cv = new Bm25Index(
+    [
+      { id: "languages", text: "English: Lwin Maung Maung's working language." },
+      { id: "job", text: "Lead Engineer. Current job since 2025." },
+    ],
+    new EnglishTextAnalyzer(),
+  );
+
+  expect(
+    cv.search("What is Lwin Maung Maung's job?", 5, { ignoreTermsOf: "Lwin Maung Maung" }).map(
+      (hit) => hit.chunkId,
+    ),
+  ).toEqual(["job"]);
+});
+
 test("invalid k or parameters are rejected", () => {
   expect(thrownBy(() => index.search("apple", 0)) instanceof RangeError).toBe(true);
   expect(thrownBy(() => new Bm25Index(corpus, words, { k1: -1 })) instanceof RangeError).toBe(true);

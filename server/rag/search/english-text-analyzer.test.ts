@@ -33,6 +33,21 @@ describe("EnglishTextAnalyzer", () => {
     expect(analyzer.analyze("(React/Vue) - Kafka; Redis!")).toEqual(["react", "vue", "kafka", "redi"]);
   });
 
+  test("a possessive 's leaves no stray s term", () => {
+    expect(analyzer.analyze("What is LWIN MAUNG MAUNG's latest job?")).toEqual([
+      "lwin",
+      "maung",
+      "maung",
+      "latest",
+      "job",
+    ]);
+    expect(analyzer.analyze("Lwin’s team's projects")).toEqual(["lwin", "team", "project"]);
+  });
+
+  test("an apostrophe without s still splits the token", () => {
+    expect(analyzer.analyze("the engineers' tools")).toEqual(["engineer", "tool"]);
+  });
+
   test("stopwords are dropped", () => {
     expect(analyzer.analyze("What is the role of the team in this project?")).toEqual([
       "role",

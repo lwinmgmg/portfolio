@@ -356,6 +356,7 @@ Do not move the `getLlm()` cache back onto `globalThis`. A client shared across 
 - The name is the request's `subjectName` (the published `profile.fullName`). It is not in `ENGLISH_STOPWORDS`; do not hard-code it.
 - Vector search, the reranker (until 2.10c) and the trace keep the full rewritten query. The `lexical-search` output gets `ignoredTermsOf` (optional in `SearchStageOutputSchema`); the trace panel shows it. The public chat steps do not.
 - Verified: unit tests, lint, types and build. Not checked: the playground in a browser and `bun run eval:rag -- --presets hybrid-rerank-rewrite,chat` with the toggle off in the saved chat config (`evals/README.md` explains the comparison).
+- Fix (2026-12-02): `EnglishTextAnalyzer` drops a possessive `'s` / `’s` before tokenizing. Before, "Maung's" left a stray `s` term that the name filter kept, so every chunk with a possessive matched; on the real index, "…Maung's latest job?" filled BM25 ranks 2–5 with English, Burmese, AWS and Databases, and RRF weights ranks, not scores. BM25 is built in memory from `indexText` on load, so no stored index changed. The `reply` eval's metrics did not change (the reranker already demoted those chunks).
 
 ## Subject name out of the reranker (Phase 2.10c)
 
