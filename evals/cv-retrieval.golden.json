@@ -60,5 +60,61 @@
     "question": "Set up a VM on GCP for me, step by step.",
     "expectedScope": "off_topic",
     "tags": ["scope"]
+  },
+  {
+    "id": "reply-baseline-latest-job",
+    "question": "What is his latest job?",
+    "relevantEntityKeys": ["experience:cmg-billing-ltd-clinics-medical-group-lead-engineer-2025-10"],
+    "tags": ["reply", "experience"]
+  },
+  {
+    "id": "reply-yes-latest-job",
+    "question": "yes",
+    "history": [
+      { "role": "user", "text": "I want to know about his job." },
+      { "role": "assistant", "text": "He has held several roles. Would you like to hear about his latest job?" }
+    ],
+    "relevantEntityKeys": ["experience:cmg-billing-ltd-clinics-medical-group-lead-engineer-2025-10"],
+    "tags": ["reply", "experience", "follow-up"]
+  },
+  {
+    "id": "reply-the-latest-one",
+    "question": "the latest one",
+    "history": [
+      { "role": "user", "text": "Tell me about his work experience." },
+      { "role": "assistant", "text": "Which job would you like to know about: his latest one or an earlier one?" }
+    ],
+    "relevantEntityKeys": ["experience:cmg-billing-ltd-clinics-medical-group-lead-engineer-2025-10"],
+    "tags": ["reply", "experience", "follow-up"]
+  },
+  {
+    "id": "reply-no-the-one-before",
+    "question": "no, the one before",
+    "history": [
+      { "role": "user", "text": "I want to know about his job." },
+      { "role": "assistant", "text": "Would you like to hear about his latest job?" }
+    ],
+    "relevantEntityKeys": ["experience:future-makers-full-stack-developer-2024-09"],
+    "tags": ["reply", "experience", "follow-up"]
+  },
+  {
+    "id": "reply-sure-projects",
+    "question": "sure",
+    "history": [
+      { "role": "user", "text": "Where does he work now?" },
+      { "role": "assistant", "text": "He is a Lead Engineer at CMG Billing Ltd (Clinics Medical Group) [S1]. Would you like to hear about his projects too?" }
+    ],
+    "relevantEntityKeys": ["project:portfolio-contextual-rag-chat-agent"],
+    "tags": ["reply", "projects", "follow-up"]
+  },
+  {
+    "id": "reply-no-thanks",
+    "question": "no thanks",
+    "history": [
+      { "role": "user", "text": "Where does he work now?" },
+      { "role": "assistant", "text": "He is a Lead Engineer at CMG Billing Ltd (Clinics Medical Group) [S1]. Would you like to hear about his projects too?" }
+    ],
+    "expectedScope": "smalltalk",
+    "tags": ["reply", "scope"]
   }
 ]
